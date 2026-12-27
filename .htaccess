@@ -1,2 +1,4 @@
 RewriteEngine On
-RewriteRule ^(.*)$ https://mister-wok-thai-street-food.square.site/ [R=301,L]
+# www -> domaine principal
+RewriteCond %{HTTP_HOST} ^www\.misterwok\.fr$ [NC]
+RewriteRule ^(.*)$ https://misterwok.fr/$1 [R=301,L]
