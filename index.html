@@ -235,6 +235,7 @@ footer{background:#050505;padding:52px 0 120px;border-top:3px solid var(--or)}
 .midi .var-pill:hover{background:#111;color:var(--or)}
 .midi .choice-label{color:#111}
 .drink-row{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.midi-select{width:100%;max-width:420px;padding:12px 14px;border-radius:14px;border:2px solid var(--or);background:#111;color:#fff;font-family:Archivo;font-weight:800;font-size:15px;margin:4px 0}.midi .midi-select{border-color:#111;background:#fff;color:#111}.midi-add{margin-top:6px}
 .drink-chip{background:transparent;border:2px dashed var(--or);color:var(--or);font-family:Archivo;font-weight:900;font-size:13px;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:40px;transition:all .15s}
 .drink-chip:hover{transform:translateY(-2px)}
 .drink-chip.sel{background:var(--or);color:#111;border-style:solid}
@@ -496,39 +497,39 @@ var CARTE={
 entrees:[
 ['Nems poulet x4','Croustillants, sauce thaï','6 €','nems',600,'Nems poulet x4'],
 ['Beignets crevettes x6','Dorés, sauce thaï','6 €','beignets-crevettes',600,'Beignets crevettes x6'],
-['Dynamites Poulet','Poulet croustillant, sauce au choix','6 €',[['+ Spicy','dynamites',600,'Dynamites Poulet Spicy','sauce Spicy'],['+ Teriyaki','dynamites',600,'Dynamites Poulet Teriyaki','sauce Teriyaki'],['+ Wasabi','dynamites',600,'Dynamites Poulet Wasabi','sauce Wasabi']],null,null,'Choisis ta sauce :'],
+['Dynamites Poulet','Poulet croustillant, sauce au choix','6 €',[['Spicy','dynamites',600,'Dynamites Poulet Spicy','sauce Spicy'],['Teriyaki','dynamites',600,'Dynamites Poulet Teriyaki','sauce Teriyaki'],['Wasabi','dynamites',600,'Dynamites Poulet Wasabi','sauce Wasabi']],null,null,'Choisis ta sauce :'],
 ['Bouillons','Doux, moyen ou fort','6 €',[
-['+ Poulet · doux','bouillon-poulet',600,'Bouillon poulet doux','doux'],['+ Poulet · moyen','bouillon-poulet',600,'Bouillon poulet moyen','moyen'],['+ Poulet · fort','bouillon-poulet',600,'Bouillon poulet fort','fort'],
-['+ Crevettes · doux','bouillon-crevettes',600,'Bouillon crevettes doux','doux'],['+ Crevettes · moyen','bouillon-crevettes',600,'Bouillon crevettes moyen','moyen'],['+ Crevettes · fort','bouillon-crevettes',600,'Bouillon crevettes fort','fort'],
-['+ Veggie · doux','bouillon-veggie',600,'Bouillon veggie doux','doux'],['+ Veggie · moyen','bouillon-veggie',600,'Bouillon veggie moyen','moyen'],['+ Veggie · fort','bouillon-veggie',600,'Bouillon veggie fort','fort']],null,null,'Choisis ta protéine et le piquant :'],
+['Poulet · doux','bouillon-poulet',600,'Bouillon poulet doux','doux'],['Poulet · moyen','bouillon-poulet',600,'Bouillon poulet moyen','moyen'],['Poulet · fort','bouillon-poulet',600,'Bouillon poulet fort','fort'],
+['Crevettes · doux','bouillon-crevettes',600,'Bouillon crevettes doux','doux'],['Crevettes · moyen','bouillon-crevettes',600,'Bouillon crevettes moyen','moyen'],['Crevettes · fort','bouillon-crevettes',600,'Bouillon crevettes fort','fort'],
+['Veggie · doux','bouillon-veggie',600,'Bouillon veggie doux','doux'],['Veggie · moyen','bouillon-veggie',600,'Bouillon veggie moyen','moyen'],['Veggie · fort','bouillon-veggie',600,'Bouillon veggie fort','fort']],null,null,'Choisis ta protéine et le piquant :'],
 ['Yam Pla Goong','Salade ananas-crevettes','6 €','yam-pla-goong',600,'Yam Pla Goong (ananas-crevettes)'],
 ['Laab Kai','Salade poulet citronnelle','6 €','laab-kai',600,'Laab Kai (poulet citronnelle)'],
 ['Tam Tangkwa','Salade concombre','6 €','tam-tangkwa',600,'Tam Tangkwa (salade concombre)'],
 ['Yam Nua','Salade de bœuf','6 €','yam-nua',600,'Yam Nua (salade bœuf)']],
 plats:[
-['Pad Thaï','Nouilles de riz, sauce maison, œuf, cacahuètes','10–11 €',[['+ Poulet · 11 €','pad-thai-poulet',1100,'Pad Thaï poulet'],['+ Bœuf · 10,50 €','pad-thai-boeuf',1050,'Pad Thaï bœuf'],['+ Crevette · 11 €','pad-thai-crevette',1100,'Pad Thaï crevette'],['+ Végétarien · 10 €','pad-thai',1000,'Pad Thaï végétarien','végétarien']],null,null,'Choisis ta protéine :'],
-['Curry coco','Émincé de poulet, lait de coco, légumes, riz thaï','10 €',[['+ Rouge · moyen','curry-rouge',1000,'Curry rouge (poulet)'],['+ Vert · fort','curry-vert',1000,'Curry vert (poulet)'],['+ Jaune · doux','curry-jaune',1000,'Curry jaune (poulet)']],null,null,'Poulet · choisis ton curry :'],
-['Bo-Bun','Vermicelles, nems, menthe fraîche, sauce maison','10,50–11,50 €',[['+ Poulet · 11,50 €','bobun-poulet',1150,'Bo-Bun poulet'],['+ Bœuf · 11 €','bobun-boeuf',1100,'Bo-Bun bœuf'],['+ Crevette · 11,50 €','bobun-crevette',1150,'Bo-Bun crevette'],['+ Végétarien · 10,50 €','bobun-vegetarien',1050,'Bo-Bun végétarien']],null,null,'Choisis ta protéine :'],
+['Pad Thaï','Nouilles de riz, sauce maison, œuf, cacahuètes','10–11 €',[['Poulet · 11 €','pad-thai-poulet',1100,'Pad Thaï poulet'],['Bœuf · 10,50 €','pad-thai-boeuf',1050,'Pad Thaï bœuf'],['Crevette · 11 €','pad-thai-crevette',1100,'Pad Thaï crevette'],['Végétarien · 10 €','pad-thai',1000,'Pad Thaï végétarien','végétarien']],null,null,'Choisis ta protéine :'],
+['Curry coco','Émincé de poulet, lait de coco, légumes, riz thaï','10 €',[['Rouge · moyen','curry-rouge',1000,'Curry rouge (poulet)'],['Vert · fort','curry-vert',1000,'Curry vert (poulet)'],['Jaune · doux','curry-jaune',1000,'Curry jaune (poulet)']],null,null,'Poulet · choisis ton curry :'],
+['Bo-Bun','Vermicelles, nems, menthe fraîche, sauce maison','10,50–11,50 €',[['Poulet · 11,50 €','bobun-poulet',1150,'Bo-Bun poulet'],['Bœuf · 11 €','bobun-boeuf',1100,'Bo-Bun bœuf'],['Crevette · 11,50 €','bobun-crevette',1150,'Bo-Bun crevette'],['Végétarien · 10,50 €','bobun-vegetarien',1050,'Bo-Bun végétarien']],null,null,'Choisis ta protéine :'],
 ['Bœuf Lok-Lak','Bœuf mariné, riz thaï à la tomate, crudités','11 €','lok-lak',1100,'Bœuf Lok-Lak'],
-['Mi-Soua','Nouilles de blé sautées, légumes croquants','9,50–10,50 €',[['+ Poulet · 10,50 €','mi-soua-poulet',1050,'Mi-Soua poulet'],['+ Bœuf · 10 €','mi-soua-boeuf',1000,'Mi-Soua bœuf'],['+ Crevette · 10,50 €','mi-soua-crevette',1050,'Mi-Soua crevette'],['+ Végétarien · 9,50 €','mi-soua',950,'Mi-Soua végétarien','végétarien']],null,null,'Choisis ta protéine :'],
-['Bœuf / Poulet Thaï','Mariné, légumes croquants, riz thaï','9 €',[['+ Poulet · 9 €','poulet-thai',900,'Poulet Thaï'],['+ Bœuf · 9 €','boeuf-thai',900,'Bœuf Thaï']],null,null,'Choisis ta protéine :'],
-['Khao Pad','Riz sauté, légumes croquants','9–10 €',[['+ Poulet · 10 €','khao-pad-poulet',1000,'Khao Pad poulet'],['+ Bœuf · 9,50 €','khao-pad-boeuf',950,'Khao Pad bœuf'],['+ Crevette · 10 €','khao-pad-crevette',1000,'Khao Pad crevette'],['+ Végétarien · 9 €','khao-pad',900,'Khao Pad végétarien','végétarien']],null,null,'Choisis ta protéine :'],
+['Mi-Soua','Nouilles de blé sautées, légumes croquants','9,50–10,50 €',[['Poulet · 10,50 €','mi-soua-poulet',1050,'Mi-Soua poulet'],['Bœuf · 10 €','mi-soua-boeuf',1000,'Mi-Soua bœuf'],['Crevette · 10,50 €','mi-soua-crevette',1050,'Mi-Soua crevette'],['Végétarien · 9,50 €','mi-soua',950,'Mi-Soua végétarien','végétarien']],null,null,'Choisis ta protéine :'],
+['Bœuf / Poulet Thaï','Mariné, légumes croquants, riz thaï','9 €',[['Poulet · 9 €','poulet-thai',900,'Poulet Thaï'],['Bœuf · 9 €','boeuf-thai',900,'Bœuf Thaï']],null,null,'Choisis ta protéine :'],
+['Khao Pad','Riz sauté, légumes croquants','9–10 €',[['Poulet · 10 €','khao-pad-poulet',1000,'Khao Pad poulet'],['Bœuf · 9,50 €','khao-pad-boeuf',950,'Khao Pad bœuf'],['Crevette · 10 €','khao-pad-crevette',1000,'Khao Pad crevette'],['Végétarien · 9 €','khao-pad',900,'Khao Pad végétarien','végétarien']],null,null,'Choisis ta protéine :'],
 ['Tom Yam Kung','Soupe citronnée aux crevettes, riz thaï','11 €','tom-yam',1100,'Tom Yam Kung (crevettes)'],
 ['Tom Kha Kaï','Soupe poulet au lait de coco','11 €','tom-kha',1100,'Tom Kha Kaï (poulet)'],
 ['Veggie','Légumes croquants, sauces MisterWok, riz thaï','8,50 €','veggie',850,'Veggie (végétarien)'],
 ['Poulet Ananas','Aigre-douce, ananas, légumes sautés','10 €','poulet-ananas',1000,'Poulet Ananas'],
 ['Crevettes Garlic-Pepper','Ail et poivre, riz thaï','10 €','crevettes-garlic-pepper',1000,'Crevettes Garlic-Pepper'],
-['Nuakao','Bœuf et crevettes, légumes croquants, oignons frits','12 €',[['+ Riz sauté','nuakao',1200,'Nuakao riz sauté','riz sauté'],['+ Nouilles udon','nuakao',1200,'Nuakao nouilles udon','nouilles udon']],null,null,'Bœuf + crevettes · choisis ta base :'],
+['Nuakao','Bœuf et crevettes, légumes croquants, oignons frits','12 €',[['Riz sauté','nuakao',1200,'Nuakao riz sauté','riz sauté'],['Nouilles udon','nuakao',1200,'Nuakao nouilles udon','nouilles udon']],null,null,'Bœuf + crevettes · choisis ta base :'],
 ['Kaï Satay','Poulet lait de coco, sauce cacahuètes','10 €','kai-satay',1000,'Kaï Satay (poulet)'],
 ['Kaï Pad Met Mamuang','Poulet thaï aux noix de cajou','11 €','kai-pad-met',1100,'Kaï Pad Met Mamuang (poulet)'],
-["Les Krousty's",'Poulet pané croustillant','9,90 €',[['+ Spicy','kroustys',990,"Les Krousty's Spicy",'sauce Spicy'],['+ Teriyaki','kroustys',990,"Les Krousty's Teriyaki",'sauce Teriyaki'],['+ Wasabi','kroustys',990,"Les Krousty's Wasabi",'sauce Wasabi']],null,null,'Poulet · choisis ta sauce :'],
+["Les Krousty's",'Poulet pané croustillant','9,90 €',[['Spicy','kroustys',990,"Les Krousty's Spicy",'sauce Spicy'],['Teriyaki','kroustys',990,"Les Krousty's Teriyaki",'sauce Teriyaki'],['Wasabi','kroustys',990,"Les Krousty's Wasabi",'sauce Wasabi']],null,null,'Poulet · choisis ta sauce :'],
 ['Menu midi','Plat au choix + canette incluse, servi en 10 min','10 €',[
-['+ Curry rouge + canette','menu-midi-wok',1000,'Menu midi curry rouge + canette {boisson}','curry rouge, canette {boisson}'],
-['+ Curry vert + canette','menu-midi-wok',1000,'Menu midi curry vert + canette {boisson}','curry vert, canette {boisson}'],
-['+ Curry jaune + canette','menu-midi-wok',1000,'Menu midi curry jaune + canette {boisson}','curry jaune, canette {boisson}'],
-['+ Bœuf Thaï + canette','menu-midi-wok',1000,'Menu midi bœuf thaï + canette {boisson}','bœuf thaï, canette {boisson}'],
-['+ Poulet Thaï + canette','menu-midi-wok',1000,'Menu midi poulet thaï + canette {boisson}','poulet thaï, canette {boisson}'],
-['+ Kaï Satay + canette','menu-midi-wok',1000,'Menu midi kaï satay + canette {boisson}','kaï satay, canette {boisson}']],null,null,'Choisis ta canette, puis ton plat (canette incluse) :','boisson'],
+['Curry rouge + canette','menu-midi-wok',1000,'Menu midi curry rouge + canette {boisson}','curry rouge, canette {boisson}'],
+['Curry vert + canette','menu-midi-wok',1000,'Menu midi curry vert + canette {boisson}','curry vert, canette {boisson}'],
+['Curry jaune + canette','menu-midi-wok',1000,'Menu midi curry jaune + canette {boisson}','curry jaune, canette {boisson}'],
+['Bœuf Thaï + canette','menu-midi-wok',1000,'Menu midi bœuf thaï + canette {boisson}','bœuf thaï, canette {boisson}'],
+['Poulet Thaï + canette','menu-midi-wok',1000,'Menu midi poulet thaï + canette {boisson}','poulet thaï, canette {boisson}'],
+['Kaï Satay + canette','menu-midi-wok',1000,'Menu midi kaï satay + canette {boisson}','kaï satay, canette {boisson}']],null,null,'Choisis ta canette, puis ton plat (canette incluse) :','boisson'],
 ['Menu enfant','Pour les petits gourmands','7 €','menu-enfant',700,'Menu enfant']],
 wok:[
 ['La base','Riz sauté, nouilles udon, nouilles sautées, vermicelles ou riz blanc','6 €'],
@@ -538,9 +539,9 @@ wok:[
 ['La sauce','Curry, végétarienne, noire, MisterWok ou PikPik','incluse'],
 ['Le petit plus','Coriandre, ail frais, cacahuète, piment… cajou/œuf +1 €, bol XL +2 €','0,50 €']],
 douceurs:[
-['Canette 33 cl','Coca-Cola, Coca Zéro, Fanta, Oasis, Sprite','1,80 €',[['+ Coca-Cola','canette',180,'Canette Coca-Cola 33 cl','Coca-Cola'],['+ Coca Zéro','canette',180,'Canette Coca Zéro 33 cl','Coca Zéro'],['+ Fanta','canette',180,'Canette Fanta 33 cl','Fanta'],['+ Oasis','canette',180,'Canette Oasis 33 cl','Oasis'],['+ Sprite','canette',180,'Canette Sprite 33 cl','Sprite']],null,null,'Choisis ton parfum :'],
-['Eau','Plate ou gazeuse','1–1,50 €',[['+ Plate 50 cl · 1 €','eau-plate',100,'Eau plate 50 cl'],['+ Gazeuse 33 cl · 1,50 €','eau-gazeuse',150,'Eau gazeuse 33 cl']],null,null,'Choisis ton eau :'],
-['Boissons thaï','Graine de basilic, nata de coco, aloé vera','2,70–3 €',[['+ Graine de basilic · 2,70 €','boisson-thai-basilic',270,'Boisson thaï graine de basilic'],['+ Nata de coco · 2,70 €','boisson-thai-nata-coco',270,'Boisson thaï nata de coco'],['+ Aloé vera · 3 €','boisson-thai-aloe-vera',300,'Boisson thaï aloé vera']],null,null,'Choisis ton parfum :'],
+['Canette 33 cl','Coca-Cola, Coca Zéro, Fanta, Oasis, Sprite','1,80 €',[['Coca-Cola','canette',180,'Canette Coca-Cola 33 cl','Coca-Cola'],['Coca Zéro','canette',180,'Canette Coca Zéro 33 cl','Coca Zéro'],['Fanta','canette',180,'Canette Fanta 33 cl','Fanta'],['Oasis','canette',180,'Canette Oasis 33 cl','Oasis'],['Sprite','canette',180,'Canette Sprite 33 cl','Sprite']],null,null,'Choisis ton parfum :'],
+['Eau','Plate ou gazeuse','1–1,50 €',[['Plate 50 cl · 1 €','eau-plate',100,'Eau plate 50 cl'],['Gazeuse 33 cl · 1,50 €','eau-gazeuse',150,'Eau gazeuse 33 cl']],null,null,'Choisis ton eau :'],
+['Boissons thaï','Graine de basilic, nata de coco, aloé vera','2,70–3 €',[['Graine de basilic · 2,70 €','boisson-thai-basilic',270,'Boisson thaï graine de basilic'],['Nata de coco · 2,70 €','boisson-thai-nata-coco',270,'Boisson thaï nata de coco'],['Aloé vera · 3 €','boisson-thai-aloe-vera',300,'Boisson thaï aloé vera']],null,null,'Choisis ton parfum :'],
 ['Riz gluant mangue','Selon disponibilité','4 €','riz-gluant-mangue',400,'Riz gluant mangue'],
 ['Riz gluant fruits de saison','Selon disponibilité','4 €','riz-gluant-fruits-saison',400,'Riz gluant fruits de saison'],
 ['Tiramisu','Selon disponibilité','4 €','tiramisu-wok',400,'Tiramisu']]};
@@ -557,13 +558,16 @@ d.appendChild(b);
 }else if(Array.isArray(p[3])){
 var v=document.createElement('div');v.className='vars';
 if(p[6]){var cl=document.createElement('span');cl.className='choice-label';cl.textContent=p[6];v.appendChild(cl);}
-if(p[7]==='boisson'){v.dataset.drinkScope='1';var dr=document.createElement('span');dr.className='drink-row';
-['Coca-Cola','Coca Zéro','Fanta','Oasis','Sprite'].forEach(function(f,i){
-var dc=document.createElement('button');dc.type='button';dc.className='drink-chip'+(i===0?' sel':'');
-dc.textContent=f;dc.dataset.drink=f;dc.setAttribute('aria-pressed',i===0?'true':'false');
-dc.setAttribute('aria-label','Canette '+f);dr.appendChild(dc);});
-v.appendChild(dr);}
-p[3].forEach(function(o){
+if(p[7]==='boisson'){
+var selPlat=document.createElement('select');selPlat.className='midi-select';selPlat.setAttribute('aria-label','Choisis ton plat du menu midi');
+p[3].forEach(function(o,i){var op=document.createElement('option');op.value=i;op.textContent=o[0].replace(' + canette','');selPlat.appendChild(op);});
+var selCan=document.createElement('select');selCan.className='midi-select';selCan.setAttribute('aria-label','Choisis ta canette');
+['Coca-Cola','Coca Zéro','Fanta','Oasis','Sprite'].forEach(function(f){var op=document.createElement('option');op.value=f;op.textContent='Canette '+f;selCan.appendChild(op);});
+var addMidi=document.createElement('button');addMidi.type='button';addMidi.className='var-pill midi-add';addMidi.textContent='Ajouter le menu midi · 10 €';
+addMidi.addEventListener('click',function(){var o=p[3][+selPlat.value];
+addMidi.dataset.add=o[1];addMidi.dataset.name=o[3].split('{boisson}').join(selCan.value);addMidi.dataset.cents=o[2];addMidi.dataset.note=(o[4]||'').split('{boisson}').join(selCan.value);});
+v.appendChild(selPlat);v.appendChild(selCan);v.appendChild(addMidi);
+}else p[3].forEach(function(o){
 var vb=document.createElement('button');vb.type='button';vb.className='var-pill';vb.textContent=o[0];
 vb.dataset.add=o[1];vb.dataset.name=o[3];vb.dataset.cents=o[2];if(o[4])vb.dataset.note=o[4];
 vb.setAttribute('aria-label','Ajouter '+o[3].replace(' {boisson}','')+' au panier');
@@ -743,12 +747,12 @@ var INGREDIENTS=[
 ['Carottes',100,'ingredient-supplementaire'],['Poivrons',100,'ingredient-supplementaire'],['Oignons blancs',100,'ingredient-supplementaire'],['Oignons rouges',100,'ingredient-supplementaire'],['Petits pois',100,'ingredient-supplementaire'],['Brocoli',100,'ingredient-supplementaire'],['Soja',100,'ingredient-supplementaire'],['Champignons',100,'ingredient-supplementaire'],['Haricot coco',100,'ingredient-supplementaire'],['Bambou',100,'ingredient-supplementaire'],['Mini maïs',100,'ingredient-supplementaire'],['Tomates',100,'ingredient-supplementaire'],['Ananas',100,'ingredient-supplementaire'],['Mangue',100,'ingredient-supplementaire'],
 ['Coriandre fraîche',100,'ingredient-supplementaire'],['Ail frais',100,'ingredient-supplementaire'],['Concombre',100,'ingredient-supplementaire'],['Cacahuète',100,'ingredient-supplementaire'],['Piment',100,'ingredient-supplementaire'],['Noix de cajou',100,'ingredient-supplementaire'],['Œuf',100,'ingredient-supplementaire']];
 var ingModal=document.getElementById('ingModal'),ingList=document.getElementById('ingList'),ingSub=document.getElementById('ingSub');
+var CODES_PLATS={};CARTE.plats.forEach(function(pl){if(typeof pl[3]==='string')CODES_PLATS[pl[3]]=1;else if(Array.isArray(pl[3]))pl[3].forEach(function(o){CODES_PLATS[o[1]]=1;});});CODES_PLATS['wok-composer']=1;
 function platsPanier(){var out=[];cart.forEach(function(it,key){
-if(['ingredient-supplementaire','supplement-viande-crevettes','supplement-nems','sauce-supplementaire','xl','canette','eau-plate','eau-gazeuse'].indexOf(it.code)>-1)return;
-if(it.code.indexOf('boisson-thai')===0)return;out.push([key,it]);});return out;}
+if(!CODES_PLATS[it.code])return;out.push([key,it]);});return out;}
 function ouvrirIngredient(){
 var plats=platsPanier();
-if(!plats.length){showToast('Ajoute d’abord un plat au panier, puis choisis ton ingrédient supplémentaire.','Voir la carte',function(){document.getElementById('carte').scrollIntoView({behavior:'smooth'});});return;}
+if(!plats.length){showToast('Ajoute d’abord un plat au panier (pas une entrée ni un dessert), puis choisis ton ingrédient supplémentaire.','Voir la carte',function(){document.getElementById('carte').scrollIntoView({behavior:'smooth'});});return;}
 ingSub.textContent='1 · Choisis ton ingrédient (légumes 1 € · viande/crevette 2 €)';
 ingList.innerHTML='';
 INGREDIENTS.forEach(function(ing){
@@ -839,10 +843,10 @@ errBox.classList.add('show');});
 });
 // Boutons + sur les plats signatures et le menu midi.
 var SIG=[
-[['+ Poulet · 11 €','pad-thai-poulet',1100,'Pad Thaï poulet'],['+ Bœuf · 10,50 €','pad-thai-boeuf',1050,'Pad Thaï bœuf'],['+ Crevette · 11 €','pad-thai-crevette',1100,'Pad Thaï crevette'],['+ Végétarien · 10 €','pad-thai',1000,'Pad Thaï végétarien','végétarien']],
-[['+ Rouge · moyen','curry-rouge',1000,'Curry rouge (poulet)'],['+ Vert · fort','curry-vert',1000,'Curry vert (poulet)'],['+ Jaune · doux','curry-jaune',1000,'Curry jaune (poulet)']],
-[['+ Poulet · 11,50 €','bobun-poulet',1150,'Bo-Bun poulet'],['+ Bœuf · 11 €','bobun-boeuf',1100,'Bo-Bun bœuf'],['+ Crevette · 11,50 €','bobun-crevette',1150,'Bo-Bun crevette'],['+ Végétarien · 10,50 €','bobun-vegetarien',1050,'Bo-Bun végétarien']],
-[['+ Spicy','kroustys',990,"Les Krousty's Spicy",'sauce Spicy'],['+ Teriyaki','kroustys',990,"Les Krousty's Teriyaki",'sauce Teriyaki'],['+ Wasabi','kroustys',990,"Les Krousty's Wasabi",'sauce Wasabi']]];
+[['Poulet · 11 €','pad-thai-poulet',1100,'Pad Thaï poulet'],['Bœuf · 10,50 €','pad-thai-boeuf',1050,'Pad Thaï bœuf'],['Crevette · 11 €','pad-thai-crevette',1100,'Pad Thaï crevette'],['Végétarien · 10 €','pad-thai',1000,'Pad Thaï végétarien','végétarien']],
+[['Rouge · moyen','curry-rouge',1000,'Curry rouge (poulet)'],['Vert · fort','curry-vert',1000,'Curry vert (poulet)'],['Jaune · doux','curry-jaune',1000,'Curry jaune (poulet)']],
+[['Poulet · 11,50 €','bobun-poulet',1150,'Bo-Bun poulet'],['Bœuf · 11 €','bobun-boeuf',1100,'Bo-Bun bœuf'],['Crevette · 11,50 €','bobun-crevette',1150,'Bo-Bun crevette'],['Végétarien · 10,50 €','bobun-vegetarien',1050,'Bo-Bun végétarien']],
+[['Spicy','kroustys',990,"Les Krousty's Spicy",'sauce Spicy'],['Teriyaki','kroustys',990,"Les Krousty's Teriyaki",'sauce Teriyaki'],['Wasabi','kroustys',990,"Les Krousty's Wasabi",'sauce Wasabi']]];
 document.querySelectorAll('.sig .bd').forEach(function(bd,i){
 if(!SIG[i])return;
 var box=document.createElement('div');box.className='sig-add';
@@ -856,25 +860,22 @@ if(wa)bd.insertBefore(box,wa);else bd.appendChild(box);});
 var midiPair=document.querySelector('.midi .cta-pair');
 if(midiPair){
 var MIDI=[
-['+ Curry rouge + canette','curry rouge, canette {boisson}','Menu midi curry rouge + canette {boisson}'],
-['+ Curry vert + canette','curry vert, canette {boisson}','Menu midi curry vert + canette {boisson}'],
-['+ Curry jaune + canette','curry jaune, canette {boisson}','Menu midi curry jaune + canette {boisson}'],
-['+ Bœuf Thaï + canette','bœuf thaï, canette {boisson}','Menu midi bœuf thaï + canette {boisson}'],
-['+ Poulet Thaï + canette','poulet thaï, canette {boisson}','Menu midi poulet thaï + canette {boisson}'],
-['+ Kaï Satay + canette','kaï satay, canette {boisson}','Menu midi kaï satay + canette {boisson}']];
-var mbox=document.createElement('div');mbox.className='vars';mbox.style.margin='0 0 18px';mbox.dataset.drinkScope='1';
-var ml=document.createElement('span');ml.className='choice-label';ml.textContent='Choisis ta canette, puis ton plat (canette incluse) :';mbox.appendChild(ml);
-var mdr=document.createElement('span');mdr.className='drink-row';
-['Coca-Cola','Coca Zéro','Fanta','Oasis','Sprite'].forEach(function(f,i){
-var dc=document.createElement('button');dc.type='button';dc.className='drink-chip'+(i===0?' sel':'');
-dc.textContent=f;dc.dataset.drink=f;dc.setAttribute('aria-pressed',i===0?'true':'false');
-dc.setAttribute('aria-label','Canette '+f);mdr.appendChild(dc);});
-mbox.appendChild(mdr);
-MIDI.forEach(function(o){
-var mb=document.createElement('button');mb.type='button';mb.className='var-pill';mb.textContent=o[0];
-mb.dataset.add='menu-midi-wok';mb.dataset.name=o[2];mb.dataset.cents='1000';mb.dataset.note=o[1];
-mb.setAttribute('aria-label','Ajouter '+o[2].replace(' {boisson}','')+' au panier, canette au choix');
-mbox.appendChild(mb);});
+['Curry rouge + canette','curry rouge, canette {boisson}','Menu midi curry rouge + canette {boisson}'],
+['Curry vert + canette','curry vert, canette {boisson}','Menu midi curry vert + canette {boisson}'],
+['Curry jaune + canette','curry jaune, canette {boisson}','Menu midi curry jaune + canette {boisson}'],
+['Bœuf Thaï + canette','bœuf thaï, canette {boisson}','Menu midi bœuf thaï + canette {boisson}'],
+['Poulet Thaï + canette','poulet thaï, canette {boisson}','Menu midi poulet thaï + canette {boisson}'],
+['Kaï Satay + canette','kaï satay, canette {boisson}','Menu midi kaï satay + canette {boisson}']];
+var mbox=document.createElement('div');mbox.className='vars';mbox.style.margin='0 0 18px';
+var ml=document.createElement('span');ml.className='choice-label';ml.textContent='Choisis ton plat et ta canette (incluse) :';mbox.appendChild(ml);
+var selPlat2=document.createElement('select');selPlat2.className='midi-select';selPlat2.setAttribute('aria-label','Choisis ton plat du menu midi');
+MIDI.forEach(function(o,i){var op=document.createElement('option');op.value=i;op.textContent=o[0].replace(' + canette','');selPlat2.appendChild(op);});
+var selCan2=document.createElement('select');selCan2.className='midi-select';selCan2.setAttribute('aria-label','Choisis ta canette');
+['Coca-Cola','Coca Zéro','Fanta','Oasis','Sprite'].forEach(function(f){var op=document.createElement('option');op.value=f;op.textContent='Canette '+f;selCan2.appendChild(op);});
+var mb=document.createElement('button');mb.type='button';mb.className='var-pill midi-add';mb.textContent='Ajouter le menu midi · 10 €';
+mb.addEventListener('click',function(){var o=MIDI[+selPlat2.value];
+mb.dataset.add='menu-midi-wok';mb.dataset.name=o[2].split('{boisson}').join(selCan2.value);mb.dataset.cents='1000';mb.dataset.note=o[1].split('{boisson}').join(selCan2.value);});
+mbox.appendChild(selPlat2);mbox.appendChild(selCan2);mbox.appendChild(mb);
 midiPair.parentNode.insertBefore(mbox,midiPair);}
 // Wok à composer -> panier (base + composants, choix en note pour la caisse).
 var bolCart=document.getElementById('bolCart');
