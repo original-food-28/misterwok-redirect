@@ -279,6 +279,7 @@ button.float-sq{cursor:pointer;font-family:Archivo}
 .mode-seg{display:flex;gap:10px;margin-bottom:14px}
 .mode-seg button{flex:1;background:#1b1b1b;color:#fff;border:2px solid #3a3a3a;font-family:Archivo;font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:.04em;padding:13px 8px;border-radius:14px;cursor:pointer;transition:all .15s}
 .mode-seg button.act{background:var(--or);color:#111;border-color:var(--or)}
+.quand{display:flex;gap:10px;margin-bottom:12px}.quand label{flex:1;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.quand select{width:100%;margin-top:5px;background:#1b1b1b;color:#fff;border:2px solid #3a3a3a;border-radius:12px;padding:11px;font-family:Archivo;font-weight:800}.fee-row{display:none;justify-content:space-between;margin-bottom:8px;color:#ffd34d;font-weight:800}.fee-row.show{display:flex}
 .cart-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
 .cart-total span{font-weight:900;text-transform:uppercase;letter-spacing:.06em}
 .cart-total b{font-family:Anton;font-size:44px;color:var(--or)}
@@ -475,8 +476,10 @@ Instagram <a href="https://www.instagram.com/misterwok28" target="_blank" rel="n
 <div class="cart-foot">
 <div class="mode-seg" role="group" aria-label="Mode de commande">
 <button type="button" id="modeEmporter" class="act">🥡 À emporter</button>
-<button type="button" id="modeLivraison">🛵 Livraison</button>
+<button type="button" id="modeLivraison">🛵 Livraison<br><small>+ 5 € frais de livraison</small></button>
 </div>
+<div class="quand"><label>Quand ?<select id="quandJour" aria-label="Jour de commande"><option value="0">Aujourd’hui</option><option value="1">Demain</option></select></label><label>Heure<select id="quandHeure" aria-label="Heure de commande"></select></label></div>
+<div class="fee-row" id="feeRow"><span>Frais de livraison</span><b>+ 5,00 €</b></div>
 <div class="cart-total"><span>Total</span><b id="panier-total">0,00 €</b></div>
 <div class="cart-err" id="panier-err" role="alert"></div>
 <button class="btn btn-square" id="panier-payer" disabled><svg class="bag-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg> Payer sur Square</button>
@@ -678,7 +681,24 @@ toastTxt=document.getElementById('toastTxt'),toastBtn=document.getElementById('t
 var payLabel=payBtn.innerHTML;
 function fmt(c){return (c/100).toFixed(2).replace('.',',')+' €';}
 function count(){var n=0;cart.forEach(function(it){n+=it.qty;});return n;}
-function total(){var t=0;cart.forEach(function(it){t+=it.cents*it.qty;});return t;}
+function sousTotal(){var t=0;cart.forEach(function(it){t+=it.cents*it.qty;});return t;}
+function total(){return sousTotal()+(mode==='livraison'?500:0);}
+var quandJourEl=document.getElementById('quandJour'),quandHeureEl=document.getElementById('quandHeure');
+function parisNow(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Paris'}));}
+function creneaux(offset){var now=parisNow(),d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+offset),j=d.getDay(),slots=[];
+var plages=mode==='livraison'?((j>=1&&j<=6)?[[690,840]]:[]):(((j>=1&&j<=6)?[[690,840]]:[]).concat([[1110,1320]]));
+plages.forEach(function(pl){for(var m=pl[0];m<=pl[1];m+=15){if(offset===0&&m<=now.getHours()*60+now.getMinutes()+15)continue;slots.push(m);}});return slots;}
+function fmtHeure(m){return Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');}
+function majCreneaux(){var off=parseInt(quandJourEl.value,10),slots=creneaux(off);
+if(!slots.length&&off===0&&creneaux(1).length){quandJourEl.value='1';off=1;slots=creneaux(1);}
+quandHeureEl.innerHTML='';slots.forEach(function(m){var o=document.createElement('option');o.value=m;o.textContent=fmtHeure(m);quandHeureEl.appendChild(o);});
+if(!slots.length){var o=document.createElement('option');o.value='';o.textContent=mode==='livraison'?'Livraison midi lun.–sam.':'Aucun créneau';quandHeureEl.appendChild(o);}}
+function quandTexte(){var off=parseInt(quandJourEl.value,10),m=parseInt(quandHeureEl.value,10);if(isNaN(m))return '';
+var now=parisNow(),d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);
+var date=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+return (off===0?'aujourd’hui':'demain')+' '+date+' à '+fmtHeure(m);}
+quandJourEl.addEventListener('change',function(){majCreneaux();render();});
+quandHeureEl.addEventListener('change',render);
 var toastTimer=null,toastAction=null;
 function hideToast(){toast.classList.remove('show');toast.setAttribute('inert','');}
 function showToast(msg,label,fn){
@@ -711,7 +731,8 @@ row.appendChild(left);row.appendChild(lt);row.appendChild(qty);
 itemsBox.appendChild(row);});
 }
 totalEl.textContent=fmt(total());
-payBtn.disabled=!cart.size;
+document.getElementById('feeRow').classList.toggle('show',mode==='livraison');
+payBtn.disabled=!cart.size||!quandTexte();
 var n=count();
 ['headBadge','floatBadge','stickyBadge'].forEach(function(id){
 var b=document.getElementById(id);if(!b)return;
@@ -720,7 +741,7 @@ document.getElementById('stickyLabel').textContent=n?('Panier · '+fmt(total()))
 // Repli WhatsApp : le panier part en message.
 if(cart.size){
 var lines=[];cart.forEach(function(it){lines.push(it.qty+'× '+it.name+' ('+fmt(it.cents*it.qty)+')');});
-var msg='Bonjour Mister WOK ! Je commande ('+(mode==='livraison'?'livraison':'à emporter')+') : '+lines.join(', ')+'. Total : '+fmt(total())+' 🔥';
+var msg='Bonjour Mister WOK ! Je commande ('+(mode==='livraison'?'livraison + 5 € frais de livraison':'à emporter')+') pour '+quandTexte()+' : '+lines.join(', ')+(mode==='livraison'?', frais de livraison 5,00 €':'')+'. Total : '+fmt(total())+' 🔥';
 waLink.href='https://wa.me/33246835353?text='+encodeURIComponent(msg);
 }else{
 waLink.href='https://wa.me/33246835353?text='+encodeURIComponent('Bonjour Mister WOK ! Je veux commander 🔥');
@@ -819,17 +840,20 @@ a.addEventListener('click',function(e){e.preventDefault();commanderEnLigne();});
 // Mode emporter / livraison
 var bEmp=document.getElementById('modeEmporter'),bLiv=document.getElementById('modeLivraison');
 function setMode(m){mode=m;bEmp.classList.toggle('act',m==='emporter');
-bLiv.classList.toggle('act',m==='livraison');render();}
+bLiv.classList.toggle('act',m==='livraison');majCreneaux();render();}
 bEmp.addEventListener('click',function(){setMode('emporter');});
 bLiv.addEventListener('click',function(){setMode('livraison');});
+majCreneaux();render();
 // Paiement : création du lien Square côté serveur, puis redirection.
 payBtn.addEventListener('click',function(){
 if(!cart.size||payBtn.disabled)return;
 payBtn.disabled=true;payBtn.textContent='Redirection Square…';
 errBox.classList.remove('show');
-var items=[];cart.forEach(function(it){var o={code:it.code,qty:it.qty};if(it.note)o.note=it.note;items.push(o);});
+var quand=quandTexte();if(!quand){errBox.textContent='Choisis un créneau dans les horaires d’ouverture (livraison le midi uniquement).';errBox.classList.add('show');payBtn.disabled=false;payBtn.innerHTML=payLabel;return;}
+var noteCmd='Commande pour '+quand+' ('+(mode==='livraison'?'livraison, frais 5 €':'à emporter')+')';
+var items=[],premier=true;cart.forEach(function(it){var o={code:it.code,qty:it.qty};var n=it.note||'';if(premier){n=noteCmd+(n?' — '+n:'');premier=false;}if(n)o.note=n;items.push(o);});
 fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
-body:JSON.stringify({resto:RESTO,mode:mode,items:items})})
+body:JSON.stringify({resto:RESTO,mode:mode,quand:quand,note_commande:noteCmd,items:items})})
 .then(function(r){return r.json().catch(function(){return{};}).then(function(d){return{ok:r.ok,d:d};});})
 .then(function(res){
 if(res.d&&res.d.url){window.location.href=res.d.url;return;}
